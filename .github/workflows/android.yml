@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - Rezije-GitHub.zip
+      - .github/workflows/android.yml
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,7 +20,9 @@ jobs:
         with:
           gradle-version: '8.9'
       - name: Raspakiraj projekt
-        run: unzip -q Rezije-GitHub.zip
+        run: |
+          unzip -q Rezije-GitHub.zip || test "$?" -eq 1
+          test -f Rezije/app/build.gradle
       - name: Izradi APK
         working-directory: Rezije
         run: gradle --no-daemon :app:assembleDebug
