@@ -1,6 +1,8 @@
 name: Izradi Android APK
 on:
   push:
+    paths:
+      - Rezije-GitHub.zip
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,11 +18,14 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Raspakiraj projekt
+        run: unzip -q Rezije-GitHub.zip
       - name: Izradi APK
+        working-directory: Rezije
         run: gradle --no-daemon :app:assembleDebug
       - name: Spremi APK
         uses: actions/upload-artifact@v4
         with:
           name: Rezije-Android-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: Rezije/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
