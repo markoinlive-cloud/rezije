@@ -23,6 +23,14 @@ jobs:
         run: |
           unzip -q Rezije-GitHub.zip || test "$?" -eq 1
           test -f Rezije/app/build.gradle
+      - name: Uskladi Kotlin ovisnosti
+        run: |
+          cat >> Rezije/app/build.gradle <<'EOF'
+
+          dependencies {
+              implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
+          }
+          EOF
       - name: Izradi APK
         working-directory: Rezije
         run: gradle --no-daemon :app:assembleDebug
